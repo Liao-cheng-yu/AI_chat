@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>社交情境模擬訓練</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- 進入動畫 -->
+    <section id="introScreen" class="screen active intro-screen">
+        <div class="intro-card">
+            <div class="mascot">
+                <div class="ear left-ear"></div>
+                <div class="ear right-ear"></div>
+                <div class="face">
+                    <div class="eye left-eye"></div>
+                    <div class="eye right-eye"></div>
+                    <div class="nose"></div>
+                </div>
+            </div>
+
+            <h1>社交情境模擬訓練</h1>
+            <p>慢慢練習，也可以變得更自然</p>
+
+            <div class="loading-bar">
+                <div class="loading-fill"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 首頁 -->
+    <section id="homeScreen" class="screen">
+        <div class="cute-window">
+            <div class="window-label">Social Practice Room</div>
+
+            <div class="home-top">
+                <div class="profile-area">
+                    <div class="avatar">
+                        <div class="avatar-head"></div>
+                        <div class="avatar-body"></div>
+                    </div>
+
+                    <div class="profile-form">
+                        <h2>基本資料</h2>
+
+                        <label>姓名</label>
+                        <input id="nameInput" type="text" placeholder="請輸入姓名">
+
+                        <label>性別</label>
+                        <input id="genderInput" type="text" placeholder="請輸入性別">
+
+                        <label>年齡</label>
+                        <input id="ageInput" type="number" placeholder="請輸入年齡">
+
+                        <label>工作 / 學校</label>
+                        <input id="identityInput" type="text" placeholder="例如：大學生">
+
+                        <button class="pill-btn" onclick="saveProfile()">儲存資料</button>
+                    </div>
+                </div>
+
+                <div class="data-panel">
+                    <h2>個人數據</h2>
+                    <p>姓名：<span id="displayName">未設定</span></p>
+                    <p>完成次數：<span id="completeCount">0</span></p>
+                    <button class="pill-btn full-btn" onclick="openData()">我的數據</button>
+                </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="main-grid">
+                <button class="big-btn disabled-btn">職場工作<br><span>未開發</span></button>
+                <button class="big-btn disabled-btn">日常社交<br><span>未開發</span></button>
+                <button class="big-btn disabled-btn">親密關係<br><span>未開發</span></button>
+                <button class="big-btn" onclick="goSchool()">學校生活</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 我的數據 -->
+    <section id="dataScreen" class="screen">
+        <div class="cute-window">
+            <h1 class="page-title">我的數據</h1>
+
+            <div class="soft-card">
+                <p>這裡會記錄每次完成對話後，由 AI 產生的回饋內容。</p>
+                <p>目前完成次數：<span id="dataCount">0</span></p>
+            </div>
+
+            <div id="historyList" class="history-list"></div>
+
+            <div class="bottom-actions">
+                <button class="pill-btn" onclick="goHome()">返回首頁</button>
+                <button class="pill-btn danger-btn" onclick="clearHistory()">清除紀錄</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 學校生活 -->
+    <section id="schoolScreen" class="screen">
+        <div class="cute-window">
+            <h1 class="page-title">學校生活</h1>
+
+            <div class="school-grid">
+                <button class="big-btn" onclick="startScenario('welcome')">迎新晚會</button>
+                <button class="big-btn" onclick="startScenario('familyDinner')">家聚</button>
+                <button class="big-btn disabled-btn">問路<br><span>未開發</span></button>
+                <button class="big-btn disabled-btn">電梯 / 走廊偶遇<br><span>未開發</span></button>
+                <button class="big-btn disabled-btn">小組討論<br><span>未開發</span></button>
+                <button class="big-btn disabled-btn">社團博覽會<br><span>未開發</span></button>
+            </div>
+
+            <div class="bottom-actions">
+                <button class="pill-btn" onclick="goHome()">返回首頁</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 對話頁 -->
+    <section id="dialogueScreen" class="screen">
+        <div class="cute-window dialogue-window">
+            <div class="dialogue-top">
+                <div>
+                    <h2 id="dialogueTitle">情境對話</h2>
+                    <p id="dialogueRole">AI 角色</p>
+                </div>
+
+                <button class="pill-btn" onclick="goSchool()">返回選單</button>
+            </div>
+
+            <div id="scenarioText" class="scenario-box"></div>
+
+            <div id="chatBox" class="chat-box"></div>
+
+            <div id="optionBox" class="option-box"></div>
+        </div>
+    </section>
+
+    <!-- 結算頁 -->
+    <section id="resultScreen" class="screen">
+        <div class="cute-window result-window">
+            <h1 class="page-title">練習結算</h1>
+
+            <div class="soft-card">
+                <h3>本次情境</h3>
+                <p id="resultSceneName"></p>
+            </div>
+
+            <div class="soft-card">
+                <h3>你的對話紀錄</h3>
+                <ul id="choiceList"></ul>
+            </div>
+
+            <div class="feedback-card">
+                <h3>AI 回饋</h3>
+                <p id="feedbackText">正在生成回饋中...</p>
+            </div>
+
+            <div class="bottom-actions">
+                <button class="pill-btn" onclick="restartCurrentScenario()">再練習一次</button>
+                <button class="pill-btn" onclick="goHome()">回到首頁</button>
+            </div>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>
